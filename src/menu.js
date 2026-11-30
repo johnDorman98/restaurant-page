@@ -1,30 +1,76 @@
 // Menu planning
 // Define createMenuPage
+const createMenuPage = () => {
   // Select and clear div#content of its children elements
-  // Define array to hold item objects for a specific category
-    // An item object consists of {img: {src, alt}, name, details}
-    // Add at least three placeholder images for a category array such as pastaItems = [{...},...]
-  // Define category object for specific category {name: "name", items: itemsArray} (itemsArray could be pastaItems for a pasta category.)
+  const contentContainer = document.querySelector("#content");
+  contentContainer.replaceChildren();
 
-  // Create menu banner image with placeholder src and alt for now
+  const pastaItems = [
+    {
+      img: {
+        src: "",
+        alt: "Item 1 image",
+      },
+      name: "Item 1",
+      details: "Item details to be added",
+    },
+    {
+      img: {
+        src: "",
+        alt: "Item 2 image",
+      },
+      name: "Item 2",
+      details: "Item details to be added",
+    },
+    {
+      img: {
+        src: "",
+        alt: "Item 3 image",
+      },
+      name: "Item 3",
+      details: "Item details to be added",
+    },
+  ];
 
-  // Create h2 header element with textContent of "OUR MENU" or something
-  
-  // Create a category section 
-  // Add category header h3 based on the category object.name
-  // Use helper function such as createMenuItemCard on each of the category object.items
-    // Map can be used here to convert each of the object.items into a DOM element using the createMenuItemCard
-    // The helper function will be responsible for creating the card for the item extracting the item values from each item passed through the map
-  // Using a spread operator or unpacking with a loop or something, the category object.items can be appended to the category section
+  const categories = [{ name: "pasta", items: pastaItems }];
 
-  // Append each of the sections and elements to the div#content
-    
+  const menuBanner = document.createElement("img");
+  menuBanner.src = "";
+  menuBanner.alt = "Menu banner image";
 
-// Define createMenuItemCard(item)
-  // Create card element
-  // Create image element based on the item.img.src and item.img.alt
-  // Create h4 using item.name
-  // Create p using item.details
+  const menuHeader = document.createElement("h2");
+  menuHeader.textContent = "OUR MENU";
 
-  // Append elements to the card element
-  // Return the card element
+  contentContainer.append(menuBanner, menuHeader);
+
+  categories.forEach((category) => {
+    const categoryContainer = document.createElement("div");
+
+    const categoryHeader = document.createElement("h3");
+    categoryHeader.textContent = category.name;
+
+    const categoryItems = category.items.map((item) => createMenuItemCard(item));
+    categoryContainer.append(categoryHeader, ...categoryItems);
+    contentContainer.append(categoryContainer);
+  });
+};
+
+const createMenuItemCard = (item) => {
+  const itemCard = document.createElement("div");
+
+  const itemImage = document.createElement("img");
+  itemImage.src = item.img.src;
+  itemImage.alt = item.img.alt;
+
+  const itemName = document.createElement("h4");
+  itemName.textContent = item.name;
+
+  const itemDetails = document.createElement("p");
+  itemDetails.textContent = item.details;
+
+  itemCard.append(itemImage, itemName, itemDetails);
+
+  return itemCard;
+};
+
+export { createMenuPage };
