@@ -13,21 +13,18 @@ window.addEventListener("load", () => {
 
 // Call the relevant page loading function based on the navbar button clicked.
 document.body.addEventListener("click", (event) => {
-  // Selecting the element with data-nav, including if child elements are clicked.
+  // Selects the closest button to handle possible child elements or wrappers being clicked.
   const navButton = event.target.closest("[data-nav]");
   
-  // Prevent invalid clicks from triggering page load.
   if (!navButton) return;
   
-  // Prevent default link behavior (e.g. logo <a href="#">)
+  // Prevents the page from reloading by default.
   event.preventDefault();
 
   const navButtonName = navButton.dataset.nav;
   
-  // Set the selected button as the active button.
   updateActiveTab(navButtonName);
   
-  // Load page content based on selected clicked tab.
   switch (navButtonName) {
     case "home":
       createHomePage();
@@ -44,19 +41,16 @@ document.body.addEventListener("click", (event) => {
   }
 });
 
-// Set the active tab on the navbar for custom styling
+// Sets aria-current="page" on the active nav button for styling + accessibility
 const updateActiveTab = (navName) => {
-  // Select all navbar buttons
   const navButtons = document.querySelectorAll(".navbar button");
   
-  // Remove aria-current from every button
   navButtons.forEach((button) => button.removeAttribute("aria-current"));
   
-  // Find the matching nav button by data-nav
   const matchingButton = document.querySelector(`.navbar button[data-nav="${navName}"]`
   );
   
-  // 
+  // Sets the current page for active tab styling
   if (matchingButton) {
     matchingButton.setAttribute("aria-current", "page");
   }
